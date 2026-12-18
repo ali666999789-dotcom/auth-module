@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\VerificationCodeController;
 use Illuminate\Http\Request;
+use App\Http\Controllers\GoogleAuthController;
 
 Route::get('/register', [RegisterController::class, 'create'])->name('register');
 Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
@@ -28,3 +29,5 @@ Route::middleware('auth')->group(function () {
 });
 Route::post('/verify-code/resend', [VerificationCodeController::class, 'resend'])
     ->name('verification.code.resend');
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback');
